@@ -21,7 +21,7 @@ Kafka will use generated certificates for SASL/SSL.
 The certificates are generated using the `certs/generate.sh` script.
 
 ```bash
-certs/build.sh
+./certs/build.sh
 ```
 
 ### Generate JAAS config
@@ -54,4 +54,42 @@ Script will remove generated certificates.
 
 ```bash
 certs/clean.sh
+```
+
+## Optional: Add to your project using `reposync`
+
+### Install reposync tool
+
+```bash
+npm install node-reposync --save-dev
+# or if you usually yarn:
+yarn add node-reposync --dev
+```
+
+### Add repo to your `package.json`
+
+Reposync uses package.json to store the list of repos to sync.
+
+```json
+{
+  "scripts": {
+    "kafka:up": "stacks/kafka/up.sh",
+    "kafka:down": "stacks/kafka/down.sh"
+  },
+  "repos": {
+    "kafka": {
+      "url": "https://github.com/xorde-labs/stack-kafka",
+      "depth": 1
+    }
+  },
+  "reposDir": "stacks"
+}
+```
+
+### Run reposync
+
+Run reposync to sync the repo to your project. This will create a `stacks` directory in your project root.
+
+```bash
+reposync
 ```
